@@ -1,6 +1,6 @@
 # Aurora Borealis Detection Bot 🌌
 
-An automated bot that monitors webcams for aurora borealis (northern lights) and posts them to Bluesky when detected. Designed to be easily forked and configured for any location with public webcams and YR.no coverage.
+An automated bot that monitors public webcams for aurora borealis (northern lights) and posts detections to Bluesky. Use this repository as a template and configure it for any location with public webcam images and YR.no coverage. It is preconfigured for Lommedalen.
 
 Example:
 
@@ -13,113 +13,63 @@ Example:
 
 ## 🚀 Quick Start for Your Location
 
-### 1. Fork this Repository
+### 1. Create Your Repository
 
-Click the "Fork" button on GitHub to create your own copy.
+Click **Use this template** to create your own repository. The template is ready to run for Lommedalen; for another location, update the two configuration files below.
 
-### 2. Configure for Your Location
+### 2. Configure Your Location
 
-Copy the example configuration files:
-
-```bash
-cp config.example.json config.json
-cp webcam_locations.example.json webcam_locations.json
-```
-
-Edit `config.json` with your location details:
+Edit the `location` values in `config.json`:
 
 ```json
 {
   "location": {
-    "name": "Your Location Name",
+    "name": "Lommedalen",
     "latitude": 59.95,
     "longitude": 10.466667,
     "yr_location_id": "1-72662"
-  },
-  "aurora": {
-    "min_kp_index": 3,
-    "max_runtime_minutes": 20,
-    "images_per_session": 30
   }
 }
 ```
 
-**Finding Your YR.no Location ID:**
-
-1. Go to [YR.no](https://www.yr.no/)
-
-1. Search for your location
-
-1. Look at the URL: `https://www.yr.no/en/forecast/daily-table/1-72662/Norway/Oslo/Oslo/Oslo`
-
-1. Your location ID is the number after `/daily-table/` (e.g., `1-72662` )
-
-**Setting Your Coordinates:**
-
-- Use [latlong.net](https://www.latlong.net/) to find precise coordinates
-
-- Coordinates should match or be close to your YR.no location for accurate aurora forecasts
+Keep the other settings in the file unless you want to tune the bot. To find the YR.no location ID, open the location's page and copy the ID after `/andre-varsler/` in its URL. Lommedalen's ID is `1-72662`.
 
 ### 3. Configure Webcams
 
-Edit `webcam_locations.json` with your public webcam URLs:
+Edit `webcam_locations.json` to add or replace public webcam image URLs. For example, the Lommedalen YR page lists these nearby Tryvann and Sylling cameras:
 
 ```json
 {
     "webcams": [
         {
-            "place": "Mountain North View",
-            "urls": ["https://example.com/webcam1.jpg"]
+            "place": "Tryvann - north-west",
+            "urls": ["https://www.yr.no/webcams/1/600/tryvann/1.jpg"]
         },
         {
-            "place": "Valley South View",
-            "urls": ["https://example.com/webcam2.jpg"]
+            "place": "Sylling - north",
+            "urls": ["https://www.yr.no/webcams/1/600/sylling/1.jpg"]
         }
     ]
 }
 ```
 
-**Finding Public Webcams:**
+Use direct, publicly accessible image URLs (JPEG recommended), not pages that embed the image. `webcam_locations.example.json` includes the Tryvann and Sylling cameras as examples.
 
-- Check your local weather service websites
+### 4. Set Up GitHub Actions
 
-- Search for "[your location] live webcam"
+In your repository, go to **Settings → Secrets and variables → Actions** and add:
 
-- Look for tourism boards or ski resort webcams
+- `BSKY_HANDLE`: Your Bluesky handle
+- `BSKY_PASSWORD`: A Bluesky app password (Settings → App Passwords)
+- `COPILOT_PAT`: A GitHub token with GitHub Copilot access for Copilot CLI
 
-- Ensure URLs end in `.jpg` or `.jpeg` for direct image access
+The workflows use the repository's built-in `GITHUB_TOKEN` for automated commits; no separate GitHub push token is needed.
 
-### 4. Set Up GitHub Secrets
+Go to the **Actions** tab and enable the workflows. The bot runs during local astronomical darkness and when YR.no's Kp forecast passes the configured threshold.
 
-Go to your repository → Settings → Secrets and variables → Actions
+### 5. Test Your Setup
 
-Add these secrets:
-
-- `BSKY_HANDLE`: Your Bluesky handle (e.g., `username.bsky.social` )
-
-- `BSKY_PASSWORD`: Your Bluesky app password (Settings → App Passwords)
-
-- `COPILOT_PAT`: GitHub token with access to GitHub Copilot for Copilot CLI authentication
-
-- `PAT_TOKEN`: GitHub Personal Access Token (for automated commits)
-
-### 5. Enable GitHub Actions
-
-1. Go to Actions tab in your repository
-
-1. Enable workflows
-
-1. The bot will run automatically during dark hours
-
-### 6. Test Your Setup
-
-Manually trigger a test run:
-
-1. Go to Actions tab
-
-1. Select "Lommedalen Aurora Borealis Bot"
-
-1. Click "Run workflow"
+Manually trigger **Aurora Borealis Bot** from the Actions tab with **Run workflow**. The darkness and Kp checks still apply to manual runs.
 
 ## 📋 Configuration Reference
 
@@ -165,7 +115,7 @@ Manually trigger a test run:
 
 1. **Kp Index Gate** – Queries YR.no aurora forecast; exits if below threshold
 
-1. **Image Download** – Fetches frames from configured webcams
+1. **Image Download** – Fetches frames from the configured webcam URLs
 
 1. **Color Pre-filter** – Fast heuristic for aurora colors (green/purple)
 
@@ -232,7 +182,7 @@ Location: `kp_data/YYYY/MM/YYYY_MM.jsonl`
 
 **"Kp below threshold"**✓ Aurora activity too low - adjust `min_kp_index` lower if needed
 
-**"YR.no location not found"**✗ Invalid `yr_location_id` - verify ID from YR.no URL
+**"YR.no location not found"**✗ Invalid `yr_location_id` - verify the ID in the YR.no location URL
 
 **"No webcams configured"**✗ Check `webcam_locations.json` exists and has valid URLs
 
@@ -252,7 +202,7 @@ Location: `kp_data/YYYY/MM/YYYY_MM.jsonl`
 
 ## 📜 License
 
-MIT License - Feel free to fork and modify for your location!
+MIT License - Feel free to use this template and configure it for your location!
 
 ## 🙏 Credits
 

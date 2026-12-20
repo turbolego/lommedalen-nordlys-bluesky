@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Lommedalen Aurora Borealis Detection Bot for Bluesky
+Configurable Aurora Borealis Detection Bot for Bluesky
 Monitors webcams for northern lights and posts to Bluesky when detected.
 """
 

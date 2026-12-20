@@ -1,4 +1,4 @@
-name: "Lommedalen Aurora Borealis Bot"
+name: "Aurora Borealis Bot"
 
 on:
   schedule:
@@ -7,6 +7,9 @@ on:
     - cron: "*/15 17-23 * * *"
     - cron: "*/15 0-5 * * *"
   workflow_dispatch:  # Manual trigger for testing
+
+permissions:
+  contents: write
 
 jobs:
   aurora-detector:

@@ -1,11 +1,11 @@
 [tool.poetry]
-name = "lommedalen-nordlys-bluesky"
+name = "aurora-bluesky-bot"
 version = "1.0.0"
-description = "A Bluesky bot that monitors Lommedalen area webcams for aurora borealis (northern lights)."
+description = "A Bluesky bot that monitors public webcams for aurora borealis (northern lights)."
 authors = ["Turbolego <turbolego@gmail.com>"]
 license = "MIT"
 readme = "README.md"
-keywords = ["bsky", "bluesky", "atproto", "bot", "python", "aurora", "northern-lights", "lommedalen"]
+keywords = ["bsky", "bluesky", "atproto", "bot", "python", "aurora", "northern-lights"]
 
 [tool.poetry.dependencies]
 python = ">=3.11"
